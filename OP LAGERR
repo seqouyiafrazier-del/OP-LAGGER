@@ -1,0 +1,31 @@
+local Config = {
+    ScriptURL = "https://example.com/main.lua",
+    Name = "My Hub",
+    Version = "1.0.0"
+}
+
+local Players = game:GetService("Players")
+local StarterGui = game:GetService("StarterGui")
+
+local function Notify(title, text)
+    pcall(function()
+        StarterGui:SetCore("SendNotification", {
+            Title = title,
+            Text = text,
+            Duration = 5
+        })
+    end)
+end
+
+Notify(Config.Name, "Loading...")
+
+local success, result = pcall(function()
+    return loadstring(game:HttpGet(Config.ScriptURL, true))()
+end)
+
+if success then
+    Notify(Config.Name, "Loaded successfully!")
+else
+    warn(result)
+    Notify(Config.Name, "Failed to load.")
+end
